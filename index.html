@@ -62,7 +62,7 @@
 #hz-root .hz-tile{border:1px solid var(--line);position:relative;overflow:hidden;display:flex;flex-direction:column;min-width:0;transition:transform .35s ease,box-shadow .35s ease}
 #hz-root .hz-tile:hover{transform:translateY(-5px);box-shadow:0 18px 28px rgba(0,0,0,.055)}
 #hz-root .hz-tile[hidden]{display:none!important}
-#hz-root .hz-span7{grid-column:span 7}.hz-span5{grid-column:span 5}.hz-span4{grid-column:span 4}.hz-span8{grid-column:span 8}.hz-span12{grid-column:span 12}
+#hz-root .hz-span7{grid-column:span 7}.hz-span6{grid-column:span 6}.hz-span5{grid-column:span 5}.hz-span4{grid-column:span 4}.hz-span8{grid-column:span 8}.hz-span12{grid-column:span 12}
 #hz-root .hz-tile-dark{background:#17191a;color:white;border-color:#17191a}
 #hz-root .hz-tile-cream{background:#e9e7df}
 #hz-root .hz-tile-ice{background:#dce7ef}
@@ -170,7 +170,7 @@
  #hz-root .hz-section-meta{text-align:left;max-width:none}
  #hz-root .hz-bento{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
  #hz-root .hz-span7,#hz-root .hz-span5,#hz-root .hz-span8,#hz-root .hz-span12{grid-column:span 2}
- #hz-root .hz-span4{grid-column:span 1}
+ #hz-root .hz-span4,#hz-root .hz-span6{grid-column:span 1}
  #hz-root .hz-tile-inner{padding:19px}
  #hz-root .hz-tile-visual{height:160px;margin:20px -2px 14px}
  #hz-root .hz-feature-number{font-size:170px}
@@ -191,7 +191,7 @@
 }
 @media (max-width:440px){
  #hz-root .hz-bento{grid-template-columns:1fr}
- #hz-root .hz-span7,#hz-root .hz-span5,#hz-root .hz-span8,#hz-root .hz-span12,#hz-root .hz-span4{grid-column:span 1}
+ #hz-root .hz-span7,#hz-root .hz-span6,#hz-root .hz-span5,#hz-root .hz-span8,#hz-root .hz-span12,#hz-root .hz-span4{grid-column:span 1}
  #hz-root .hz-tile-visual{height:178px}
  #hz-root .hz-section h2{font-size:50px}
  #hz-root .hz-about-small{grid-template-columns:1fr}
@@ -384,7 +384,7 @@
 <section class="hz-section" id="hz-work">
 <div class="hz-wrap">
 <div class="hz-section-top hz-reveal"><div><span class="hz-overline">01 — SELECTED WORK / 2026</span><h2>Selected <i>work.</i></h2></div><p class="hz-section-meta">Eksperimen kuliah dan proyek pribadi. Masing-masing punya cerita, tantangan, dan hal baru yang dipelajari.</p></div>
-<div aria-label="Filter proyek" class="hz-filters" role="group"><button aria-pressed="true" class="hz-filter" data-filter="all">All projects</button><button aria-pressed="false" class="hz-filter" data-filter="app">Apps &amp; web</button><button aria-pressed="false" class="hz-filter" data-filter="ai">AI &amp; research</button><span aria-live="polite" class="hz-filter-count" id="hz-filter-count">05 PROJECTS IN VIEW</span></div>
+<div aria-label="Filter proyek" class="hz-filters" role="group"><button aria-pressed="true" class="hz-filter" data-filter="all">All projects</button><button aria-pressed="false" class="hz-filter" data-filter="app">Apps &amp; web</button><button aria-pressed="false" class="hz-filter" data-filter="ai">AI &amp; research</button><span aria-live="polite" class="hz-filter-count" id="hz-filter-count">04 PROJECTS IN VIEW</span></div>
 <div class="hz-bento" id="hz-projects">
 <article class="hz-tile hz-span7 hz-tile-dark hz-reveal" data-category="app ai" data-project="hajicare">
 <div class="hz-tile-inner">
@@ -402,7 +402,7 @@
 <div class="hz-tile-foot"><span class="hz-tech">Laravel · Web application</span><span aria-hidden="true" class="hz-tile-arrow">↗</span></div>
 </a>
 <button aria-label="Lihat ringkasan proyek SakuKos Laravel" class="hz-quick" data-quick="sakukos" type="button">QUICK VIEW<span aria-hidden="true">↗</span></button></article>
-<article class="hz-tile hz-span4 hz-tile-green hz-reveal hz-tile-link" data-category="ai" data-project="money">
+<article class="hz-tile hz-span6 hz-tile-green hz-reveal hz-tile-link" data-category="ai" data-project="money">
 <a aria-label="Lihat repository Money Detection di GitHub" class="hz-tile-inner" href="https://github.com/hafizhtzy/uang-detection" rel="noopener noreferrer" target="_blank">
 <div class="hz-tile-top"><span>03 / COMPUTER VISION</span><span>GITHUB</span></div>
 <div class="hz-tile-visual"><div aria-hidden="true" class="hz-visual-bill"><b>100</b></div></div>
@@ -410,7 +410,7 @@
 <div class="hz-tile-foot"><span class="hz-tech">Object detection · AI</span><span aria-hidden="true" class="hz-tile-arrow">↗</span></div>
 </a>
 <button aria-label="Lihat ringkasan proyek Money Detection" class="hz-quick" data-quick="money" type="button">QUICK VIEW<span aria-hidden="true">↗</span></button></article>
-<article class="hz-tile hz-span4 hz-tile-lilac hz-reveal hz-tile-link" data-category="ai" data-project="mri">
+<article class="hz-tile hz-span6 hz-tile-lilac hz-reveal hz-tile-link" data-category="ai" data-project="mri">
 <a aria-label="Lihat repository Brain Tumor MRI Replication di GitHub" class="hz-tile-inner" href="https://github.com/hafizhtzy/brain-tumor-mri-replication-ai" rel="noopener noreferrer" target="_blank">
 <div class="hz-tile-top"><span>04 / MACHINE LEARNING</span><span>GITHUB</span></div>
 <div class="hz-tile-visual"><div aria-hidden="true" class="hz-mri"></div></div>
@@ -418,14 +418,6 @@
 <div class="hz-tile-foot"><span class="hz-tech">ResNet · Research exercise</span><span aria-hidden="true" class="hz-tile-arrow">↗</span></div>
 </a>
 <button aria-label="Lihat ringkasan proyek Brain Tumor MRI" class="hz-quick" data-quick="mri" type="button">QUICK VIEW<span aria-hidden="true">↗</span></button></article>
-<article class="hz-tile hz-span4 hz-tile-ice hz-reveal hz-tile-link" data-category="app" data-project="portfolio">
-<a aria-label="Lihat repository website portofolio di GitHub" class="hz-tile-inner" href="https://github.com/hafizhtzy/portofolio-joodzx" rel="noopener noreferrer" target="_blank">
-<div class="hz-tile-top"><span>05 / FRONT END</span><span>GITHUB</span></div>
-<div class="hz-tile-visual"><div aria-hidden="true" class="hz-browser-art"><i>● ○ ○   /portfolio</i><b>H.</b></div></div>
-<h3>Personal Portfolio</h3><p>Eksperimen pengembangan situs personal dengan HTML, CSS, dan JavaScript.</p>
-<div class="hz-tile-foot"><span class="hz-tech">HTML · CSS · JavaScript</span><span aria-hidden="true" class="hz-tile-arrow">↗</span></div>
-</a>
-<button aria-label="Lihat ringkasan proyek Personal Portfolio" class="hz-quick" data-quick="portfolio" type="button">QUICK VIEW<span aria-hidden="true">↗</span></button></article>
 <div class="hz-tile hz-stackline hz-reveal"><strong>Toolkit &amp; interests.</strong><div class="hz-chips"><span>HTML/CSS</span><span>JavaScript</span><span>Python</span><span>Flutter</span><span>Git &amp; GitHub</span><span>Computer Vision</span><span>Cybersecurity</span><span>Firebase</span></div></div>
 </div>
 </div>
@@ -538,8 +530,7 @@
     hajicare:{index:'01',title:'HajiCare',type:'ASSISTIVE TECHNOLOGY',desc:'Prototipe aplikasi pendamping jamaah haji dengan fokus pada aksesibilitas. Dalam proyek ini saya mengeksplorasi AI/ML, computer vision, dan integrasi mobile sebagai bagian dari tim pengembang.',stack:'Flutter · AI/ML · Computer Vision',kind:'Collaborative prototype',link:''},
     sakukos:{index:'02',title:'SakuKos Laravel',type:'WEB APPLICATION',desc:'Eksplorasi aplikasi manajemen keuangan untuk mahasiswa atau anak kos. Proyek ini menjadi ruang praktik pengembangan aplikasi web yang berorientasi pada kebutuhan sehari-hari.',stack:'Laravel · Web development',kind:'Application project',link:'https://github.com/hafizhtzy/sakukos-laravel'},
     money:{index:'03',title:'Money Detection',type:'COMPUTER VISION',desc:'Eksperimen untuk mengenali nominal uang melalui pendekatan deteksi objek. Fokus pembelajarannya mencakup alur dataset, pengujian model, dan bagaimana hasil prediksi disampaikan kepada pengguna.',stack:'Computer Vision · Object Detection',kind:'AI experiment',link:'https://github.com/hafizhtzy/uang-detection'},
-    mri:{index:'04',title:'Brain Tumor MRI',type:'MACHINE LEARNING',desc:'Studi replikasi klasifikasi citra MRI menggunakan deep learning. Project ini berfokus pada proses akademik: memahami referensi, menjalankan eksperimen, dan mengevaluasi hasil model.',stack:'Python · Deep Learning · MRI images',kind:'Academic replication',link:'https://github.com/hafizhtzy/brain-tumor-mri-replication-ai'},
-    portfolio:{index:'05',title:'Personal Portfolio',type:'FRONT END',desc:'Eksplorasi membuat website personal dengan HTML, CSS, dan JavaScript sebagai medium untuk menampilkan identitas, karya, serta perkembangan keterampilan teknis.',stack:'HTML · CSS · JavaScript',kind:'Frontend experiment',link:'https://github.com/hafizhtzy/portofolio-joodzx'}
+    mri:{index:'04',title:'Brain Tumor MRI',type:'MACHINE LEARNING',desc:'Studi replikasi klasifikasi citra MRI menggunakan deep learning. Project ini berfokus pada proses akademik: memahami referensi, menjalankan eksperimen, dan mengevaluasi hasil model.',stack:'Python · Deep Learning · MRI images',kind:'Academic replication',link:'https://github.com/hafizhtzy/brain-tumor-mri-replication-ai'}
   };
   const modal=root.querySelector('#hz-project-modal');
   const panel=root.querySelector('.hz-modal-panel');
