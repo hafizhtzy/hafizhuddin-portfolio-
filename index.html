@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 
 <html lang="id">
-<head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>Hafizh — Personal Portfolio</title><meta content="Portfolio Muhammad Abdurrahman Hafizhuddin, mahasiswa Informatika UIN Sultan Maulana Hasanuddin Banten" name="description"/></head>
+<head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>Hafizh — Personal Portfolio &amp; Dashboard Kewirausahaan</title><meta content="Portfolio personal &amp; dashboard akademik Kewirausahaan Muhammad Abdurrahman Hafizhuddin, mahasiswa Informatika UIN Sultan Maulana Hasanuddin Banten" name="description"/></head>
 <body style="margin:0">
 <style>
 :root {color-scheme:light;}
@@ -351,7 +351,110 @@
 @media (prefers-reduced-motion:reduce){
  #hz-root .hz-motion-band-inner{animation:none}
  #hz-root .hz-read-progress>span{transition:none}
+ #hz-root .hz-course-card{transition:none}
 }
+/* ACADEMIC DASHBOARD & JAWABAN UAS */
+#hz-root .hz-nav a.hz-nav-uas{background:var(--acid);border:1px solid #8fa16e;padding:7px 12px;color:#151617}
+#hz-root .hz-nav a.hz-nav-uas::after{display:none}
+#hz-root .hz-nav a.hz-nav-uas:hover{background:#151617;color:#fff;border-color:#151617}
+#hz-root .hz-acad{background:#f3f3ef;position:relative;border-top:1px solid var(--line);scroll-margin-top:84px}
+#hz-root .hz-acad .hz-section-top{margin-bottom:28px}
+#hz-root .hz-acad .hz-section-top h2{font-size:clamp(42px,6.8vw,94px);overflow-wrap:anywhere}
+#hz-root .hz-acad-cover{display:grid;grid-template-columns:1.35fr .65fr;min-height:290px;border:1px solid var(--ink);overflow:hidden}
+#hz-root .hz-acad-lead{background:#161818;color:#f8f8f4;padding:34px 39px 32px;display:flex;flex-direction:column;justify-content:space-between}
+#hz-root .hz-acad-lead .hz-overline{color:#c6cab9}
+#hz-root .hz-acad-lead h3{font-family:Georgia,'Times New Roman',serif;font-size:clamp(48px,6.2vw,88px);line-height:.89;font-weight:400;letter-spacing:-.085em;margin:18px 0}
+#hz-root .hz-acad-lead h3 em{color:#d9e6ac}
+#hz-root .hz-acad-lead p{font-size:13px;line-height:1.85;color:#d2d3ce;max-width:540px;margin:0}
+#hz-root .hz-acad-right{background:#dce8a7;padding:30px;display:flex;flex-direction:column;justify-content:space-between;color:#1b2119}
+#hz-root .hz-acad-right .hz-acad-count{font-family:Georgia,serif;font-size:clamp(88px,11vw,152px);font-weight:400;letter-spacing:-.1em;line-height:.9}
+#hz-root .hz-acad-right strong{font-size:13px;line-height:1.45;text-transform:uppercase;letter-spacing:.05em}
+#hz-root .hz-acad-right p{font-size:12px;line-height:1.7;margin:8px 0 0}
+#hz-root .hz-acad-stats{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-top:0;margin-bottom:16px;background:#e9e9e3}
+#hz-root .hz-acad-stats>div{padding:18px 22px;border-right:1px solid var(--line);display:flex;align-items:baseline;gap:14px;min-width:0}
+#hz-root .hz-acad-stats>div:last-child{border-right:0}
+#hz-root .hz-acad-stats b{font-family:Georgia,serif;font-size:35px;font-weight:400;letter-spacing:-.07em}
+#hz-root .hz-acad-stats span{font-size:10px;text-transform:uppercase;letter-spacing:.07em;line-height:1.5;color:#5c5d5b;font-weight:700}
+#hz-root .hz-acad-task-shortcuts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0 0 30px}
+#hz-root .hz-acad-task-shortcuts>a{background:#e3e9da;border:1px solid #b3bbaa;padding:16px 18px;display:flex;align-items:center;justify-content:space-between;gap:15px;transition:background .2s ease,transform .2s ease}
+#hz-root .hz-acad-task-shortcuts>a:first-child{background:var(--acid);border-color:#93a56f}
+#hz-root .hz-acad-task-shortcuts>a:nth-child(3){background:#e7e8ed;border-color:#bdc0c8}
+#hz-root .hz-acad-task-shortcuts>a:hover{background:#161819;color:#f8f8f4;transform:translateY(-2px)}
+#hz-root .hz-acad-task-shortcuts>a:hover small{color:#cfd3cc}
+#hz-root .hz-acad-task-shortcuts b{font-size:13px;display:block}
+#hz-root .hz-acad-task-shortcuts small{display:block;color:#575c57;font-size:11px;margin-top:5px}
+#hz-root .hz-acad-task-shortcuts>a>span:last-child{font-size:22px}
+#hz-root .hz-acad-toolbar{display:flex;justify-content:space-between;gap:20px;align-items:center;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:19px;margin-bottom:20px;scroll-margin-top:95px}
+#hz-root .hz-acad-tabs{display:flex;gap:7px;flex-wrap:wrap}
+#hz-root .hz-acad-tab{border:1px solid #bfc2bb;background:transparent;color:var(--ink);padding:12px 17px;font-size:11px;text-transform:uppercase;letter-spacing:.09em;font-weight:800}
+#hz-root .hz-acad-tab[aria-selected=true],#hz-root .hz-acad-tab:hover{background:#171819;color:#f8f8f4;border-color:#171819}
+#hz-root .hz-acad-toolbar-small{font-size:11px;color:#6c6e69;line-height:1.5}
+#hz-root .hz-acad-filters{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 20px}
+#hz-root .hz-day{padding:9px 14px;background:transparent;border:1px solid #bec2bd;font-weight:800;letter-spacing:.045em;font-size:11px}
+#hz-root .hz-day[aria-pressed=true],#hz-root .hz-day:hover{background:#dce8a7;border-color:#9ca981}
+#hz-root .hz-acad-search{border:1px solid #bfc2bb;padding:10px 12px;background:rgba(255,255,255,.44);border-radius:0;min-width:190px;flex:1;max-width:320px;color:#202221}
+#hz-root .hz-acad-search::placeholder{color:#737571}
+#hz-root .hz-acad-countline{font-size:11px;color:#656862;text-transform:uppercase;letter-spacing:.12em;font-weight:800;margin-left:auto}
+#hz-root .hz-acad-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+#hz-root .hz-course-card{background:#e9e9e3;border:1px solid #c7c9c2;min-height:200px;display:flex;flex-direction:column;padding:20px;gap:12px;transition:background .22s ease,border-color .22s ease,transform .22s ease}
+#hz-root .hz-course-card:hover,#hz-root .hz-course-card.hz-course-active{background:#e1e9ce;border-color:#97a383;transform:translateY(-2px)}
+#hz-root .hz-course-meta{display:flex;justify-content:space-between;gap:13px;font-size:10px;font-weight:900;text-transform:uppercase;letter-spacing:.09em;color:#4f544e}
+#hz-root .hz-course-card h4{font-family:Georgia,serif;font-weight:400;letter-spacing:-.04em;line-height:1.1;font-size:clamp(21px,2.2vw,28px);margin:4px 0 0}
+#hz-root .hz-course-card p{font-size:11px;color:#646860;line-height:1.6;margin:0}
+#hz-root .hz-course-card .hz-course-footer{margin-top:auto;border-top:1px solid #caccc4;padding-top:14px;display:flex;justify-content:space-between;gap:15px;align-items:center;font-size:10px;color:#555b53}
+#hz-root .hz-course-action{background:#161819;color:#f8f8f4;border:1px solid #161819;padding:9px 12px;font-size:10px;text-transform:uppercase;letter-spacing:.06em;font-weight:800;white-space:nowrap}
+#hz-root .hz-course-action:hover{background:#dce8a7;color:#161819}
+#hz-root .hz-course-nothing{padding:38px;border:1px dashed #adb4a8;grid-column:1/-1;color:#656862}
+#hz-root .hz-acad-detail{border:1px solid #c5c7bf;margin:0 0 24px;background:#edece6;display:grid;grid-template-columns:1fr 1.35fr;scroll-margin-top:95px}
+#hz-root .hz-acad-detail[hidden]{display:none!important}
+#hz-root .hz-detail-aside{background:#dfe8b7;padding:28px;display:flex;flex-direction:column;justify-content:space-between;gap:12px}
+#hz-root .hz-detail-aside h3{font-family:Georgia,serif;font-weight:400;letter-spacing:-.055em;font-size:clamp(28px,3vw,42px);line-height:1.05;margin:0}
+#hz-root .hz-detail-aside p{font-size:12px;line-height:1.8;margin:0;color:#565e4d}
+#hz-root .hz-detail-aside small{font-weight:800;letter-spacing:.12em;font-size:10px;text-transform:uppercase}
+#hz-root .hz-detail-main{padding:27px 28px}
+#hz-root .hz-detail-main .hz-detail-top{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);gap:16px;padding-bottom:17px;margin-bottom:16px}
+#hz-root .hz-detail-main h4{margin:0;font-size:12px;text-transform:uppercase;letter-spacing:.1em}
+#hz-root .hz-detail-main p{color:#575c56;line-height:1.7;font-size:13px;margin:10px 0}
+#hz-root .hz-acad-empty{border-left:3px solid #e09a78;padding:12px 16px;margin:14px 0;background:#f4f1e9;font-size:12px;color:#565954;line-height:1.75}
+#hz-root .hz-acad-note{font-size:11px;color:#72776f;margin-top:11px;line-height:1.7}
+#hz-root .hz-acad-link{display:inline-flex;align-items:center;gap:9px;border:1px solid #2b2f2b;background:#202320;color:#fff;padding:11px 16px;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.07em;margin:12px 8px 0 0}
+#hz-root .hz-acad-link:hover{background:#dce8a7;color:#161819}
+#hz-root .hz-uts-highlights{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:15px 0}
+#hz-root .hz-uts-stat{border:1px solid #c9cbc2;padding:13px 11px}
+#hz-root .hz-uts-stat b{display:block;font-family:Georgia,serif;font-weight:400;font-size:29px;letter-spacing:-.05em}
+#hz-root .hz-uts-stat span{font-size:10px;line-height:1.55;color:#636762;display:block}
+#hz-root .hz-acad-proof{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:12px;margin-top:14px}
+#hz-root .hz-proof-state{border:1px solid #c6c8c1;padding:7px 10px;font-size:10px;text-transform:uppercase;letter-spacing:.045em;font-weight:800}
+#hz-root .hz-proof-state.ok{background:#dce8b7;border-color:#a3b182}
+#hz-root .hz-acad-footnote{border-top:1px solid var(--line);font-size:12px;color:#666b64;margin-top:25px;padding-top:16px;line-height:1.8}
+/* JAWABAN UAS SECTION */
+#hz-root .hz-uas{background:#e7e6df;border-top:1px solid var(--line);scroll-margin-top:84px}
+#hz-root .hz-uas-meta-bar{display:flex;flex-wrap:wrap;gap:10px 24px;border:1px solid var(--ink);background:#161819;color:#f5f5ef;padding:18px 24px;margin-bottom:24px;font-size:11px;letter-spacing:.06em;text-transform:uppercase;font-weight:700}
+#hz-root .hz-uas-meta-bar span b{color:var(--acid);font-weight:800}
+#hz-root .hz-uas-grid{display:grid;grid-template-columns:1fr;gap:18px}
+#hz-root .hz-uas-card{border:1px solid #babdb6;background:#f3f3ee;padding:30px 32px}
+#hz-root .hz-uas-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:18px;flex-wrap:wrap}
+#hz-root .hz-uas-head h3{font-family:Georgia,'Times New Roman',serif;font-weight:400;font-size:clamp(24px,2.7vw,34px);letter-spacing:-.045em;margin:4px 0 0;line-height:1.1}
+#hz-root .hz-uas-weight{background:var(--acid);border:1px solid #96a871;padding:7px 12px;font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap}
+#hz-root .hz-uas-prompt{font-size:12px;color:#5a5e58;margin:0 0 18px;font-style:italic;border-left:2px solid #aeb3a8;padding-left:12px;line-height:1.65}
+#hz-root .hz-uas-body p{font-size:14px;line-height:1.82;color:#232524;margin:0 0 12px}
+#hz-root .hz-uas-body p:last-child{margin-bottom:0}
+#hz-root .hz-uas-highlight{background:#e7eed1;border:1px solid #b5c394;padding:16px 18px;margin-top:14px;display:grid;grid-template-columns:auto 1fr;gap:8px 20px;align-items:baseline}
+#hz-root .hz-uas-highlight b{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#39422e}
+#hz-root .hz-uas-highlight span{font-size:14px;line-height:1.65;color:#151617}
+#hz-root .hz-uas-list{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:12px}
+#hz-root .hz-uas-list li{border:1px solid #cfd1ca;background:#ecebe5;padding:15px 18px;font-size:14px;line-height:1.75;color:#232524}
+#hz-root .hz-uas-list li strong{display:block;font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:#151617;margin-bottom:4px}
+#hz-root .hz-uas-risk{border-left:3px solid #dc6946;background:#f7f1ec;padding:15px 18px;margin-top:14px;font-size:14px;line-height:1.78;color:#2a2422}
+#hz-root .hz-uas-risk strong{display:block;font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:#a84426;margin-bottom:5px}
+#hz-root .hz-uas-rev{margin-top:20px;border:1px solid #babdb6;background:#eeeeea;padding:28px 32px}
+#hz-root .hz-uas-rev-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:16px}
+#hz-root .hz-uas-rev-box{border-left:2px solid var(--ink);padding:4px 0 4px 16px}
+#hz-root .hz-uas-rev-box b{display:block;font-size:11px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:6px}
+#hz-root .hz-uas-rev-box p{font-size:13px;line-height:1.75;color:#4a4e49;margin:0}
+#hz-root .hz-uas-artifacts{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+@media(max-width:1060px){#hz-root .hz-acad-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#hz-root .hz-acad-cover{grid-template-columns:1.1fr .9fr}#hz-root .hz-acad-stats{grid-template-columns:repeat(2,1fr)}#hz-root .hz-acad-stats>div:nth-child(2){border-right:0}#hz-root .hz-acad-stats>div:nth-child(-n+2){border-bottom:1px solid var(--line)}#hz-root .hz-nav{gap:16px}}
+@media(max-width:760px){#hz-root .hz-acad-cover{grid-template-columns:1fr}#hz-root .hz-acad-lead{min-height:230px;padding:26px 24px}#hz-root .hz-acad-right{min-height:140px;display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:center;padding:20px 24px}#hz-root .hz-acad-stats>div{padding:16px}#hz-root .hz-acad-task-shortcuts{grid-template-columns:1fr}#hz-root .hz-acad-grid{grid-template-columns:1fr}#hz-root .hz-acad-detail{grid-template-columns:1fr}#hz-root .hz-acad-toolbar{align-items:start;flex-direction:column}#hz-root .hz-acad-tabs{width:100%}#hz-root .hz-acad-tab{flex:1;padding:11px 8px}#hz-root .hz-acad-countline{margin-left:0}#hz-root .hz-acad-search{min-width:0;max-width:none;width:100%}#hz-root .hz-detail-aside,#hz-root .hz-detail-main{padding:22px}#hz-root .hz-uas-card,#hz-root .hz-uas-rev{padding:22px 20px}#hz-root .hz-uas-highlight{grid-template-columns:1fr}#hz-root .hz-uas-rev-grid{grid-template-columns:1fr}}
 </style>
 <div id="hz-root">
 <div aria-hidden="true" class="hz-read-progress" id="hz-read-progress"><span></span></div>
@@ -359,8 +462,8 @@
 <header class="hz-header">
 <div class="hz-wrap hz-header-inner">
 <a aria-label="Kembali ke beranda" class="hz-logotype" href="#hz-home"><span class="hz-logo">H.</span><span>MUHAMMAD A.<br/>HAFIZHUDDIN / 2026</span></a>
-<nav aria-label="Navigasi portofolio" class="hz-nav" id="hz-nav">
-<a href="#hz-work">Work</a><a href="#hz-about">About</a><a href="#hz-credentials">Education</a><a href="#hz-certificates">Certificates</a><a href="#hz-contact">Contact</a>
+<nav aria-label="Navigasi portofolio dan akademik" class="hz-nav" id="hz-nav">
+<a href="#hz-work">Work</a><a href="#hz-about">About</a><a href="#hz-credentials">Education</a><a href="#hz-academic">Kewirausahaan</a><a class="hz-nav-uas" href="#hz-jawaban-uas">Jawaban UAS</a><a href="#hz-contact">Contact</a>
 </nav>
 <button aria-controls="hz-nav" aria-expanded="false" aria-label="Buka menu" class="hz-menu" id="hz-menu" type="button">☰</button>
 </div>
@@ -464,9 +567,99 @@
 </div>
 </div>
 </section>
+<section aria-labelledby="hz-acad-heading" class="hz-section hz-acad" id="hz-academic">
+<div class="hz-wrap">
+<div class="hz-section-top"><div><span class="hz-overline">04 — PERSONAL DASHBOARD / INFORMATIKA 5B</span><h2 id="hz-acad-heading">Kewirausahaan<i>.</i></h2></div><p class="hz-section-meta">Dashboard akademik perkuliahan · Informatika 5B. Jadwal 13 mata kuliah, dokumentasi kehadiran, UTS individu, Jawaban UAS, dan dashboard kelompok.</p></div>
+<div class="hz-acad-cover">
+<div class="hz-acad-lead"><span class="hz-overline">MUHAMMAD ABDURRAHMAN HAFIZHUDDIN · 241730038</span><h3>My academic<br/><em>desk.</em></h3><p>Informatika 5B · UIN Sultan Maulana Hasanuddin Banten. Arsip akademik dengan 13 mata kuliah pada jadwal kelas, tugas UTS, Jawaban UAS, serta tautan proyek Tim Potensia.</p></div>
+<div class="hz-acad-right"><div><span class="hz-acad-count">13</span><strong>Courses<br/>in class schedule.</strong></div><div><strong>Focus: Kewirausahaan</strong><p>Dosen pengampu: Lilis Aslihah Rakhman, S.Kom., M.M., Ph.D. · UTS individu, Jawaban UAS, dan dashboard Tim Potensia.</p></div></div>
+</div>
+<div class="hz-acad-stats"><div><b>04</b><span>Hari kuliah<br/>Senin — Kamis</span></div><div><b>13</b><span>Mata kuliah<br/>Sesuai jadwal</span></div><div><b>01</b><span>UTS PDF<br/>Kewirausahaan</span></div><div><b>01</b><span>Jawaban UAS<br/>Publik &amp; Aktif</span></div></div>
+<div class="hz-acad-task-shortcuts" id="hz-acad-task-shortcuts">
+<a href="#hz-jawaban-uas"><span><b>Jawaban UAS Kewirausahaan</b><small>3 soal lengkap + jejak revisi · Publik</small></span><span aria-hidden="true">↓</span></a>
+<a href="UTS_Kewirausahaan_Hafizh_5B.pdf" rel="noopener noreferrer" target="_blank"><span><b>UTS Kewirausahaan (PDF)</b><small>PDF jawaban · 7 halaman · Individu</small></span><span aria-hidden="true">↗</span></a>
+<a href="https://sites.google.com/view/wepotensia/potensia" rel="noopener noreferrer" target="_blank"><span><b>Dashboard Tim Potensia</b><small>Tugas / proyek kelompok</small></span><span aria-hidden="true">↗</span></a>
+</div>
+<div class="hz-acad-toolbar" id="hz-course-browser"><div aria-label="Submenu mata kuliah" class="hz-acad-tabs" role="tablist"><button aria-selected="true" class="hz-acad-tab" data-acad-tab="schedule" role="tab" type="button">01 · Jadwal</button><button aria-selected="false" class="hz-acad-tab" data-acad-tab="attendance" role="tab" type="button">02 · Kehadiran</button><button aria-selected="false" class="hz-acad-tab" data-acad-tab="tasks" role="tab" type="button">03 · Tugas</button></div><div class="hz-acad-toolbar-small" id="hz-acad-mode-hint" role="status">Pilih mata kuliah untuk menampilkan detail, kehadiran, dan tugas.</div></div>
+<div aria-label="Filter dan pencarian mata kuliah" class="hz-acad-filters"><button aria-pressed="true" class="hz-day" data-acad-day="all" type="button">Semua</button><button aria-pressed="false" class="hz-day" data-acad-day="Senin" type="button">Senin</button><button aria-pressed="false" class="hz-day" data-acad-day="Selasa" type="button">Selasa</button><button aria-pressed="false" class="hz-day" data-acad-day="Rabu" type="button">Rabu</button><button aria-pressed="false" class="hz-day" data-acad-day="Kamis" type="button">Kamis</button><input aria-label="Cari mata kuliah" class="hz-acad-search" id="hz-acad-search" placeholder="Cari mata kuliah / dosen..." type="search"/><span class="hz-acad-countline" id="hz-acad-countline">13 MATA KULIAH</span></div>
+<div aria-live="polite" class="hz-acad-detail" id="hz-acad-detail"><div class="hz-detail-aside"><small>COURSE DETAILS / SELECTED</small><h3 id="hz-detail-name">Kewirausahaan</h3><p id="hz-detail-meta">Senin · 10:50–12:30 · Bu Lilis</p><small id="hz-detail-category">WAJIB SEMUA</small></div><div class="hz-detail-main"><div class="hz-detail-top"><h4 id="hz-detail-heading">Rincian Perkuliahan</h4><span class="hz-overline" id="hz-detail-counter" style="margin:0">02 / 13</span></div><div id="hz-detail-body"></div></div></div>
+<div aria-live="polite" class="hz-acad-grid" id="hz-acad-grid"></div>
+<div class="hz-acad-footnote">Jadwal mengikuti tabel kelas Informatika 5B, termasuk mata kuliah pilihan. Tautan PDF UTS, Jawaban UAS, dan dashboard Tim Potensia (wepotensia) dapat diakses publik tanpa login tambahan.</div>
+</div>
+</section>
+<section aria-labelledby="hz-uas-heading" class="hz-section hz-uas" id="hz-jawaban-uas">
+<div class="hz-wrap">
+<div class="hz-section-top"><div><span class="hz-overline">05 — JAWABAN UAS / KEWIRAUSAHAAN (INF V B)</span><h2 id="hz-uas-heading">Jawaban <i>UAS.</i></h2></div><p class="hz-section-meta">Pengumpulan tugas akhir Semester Ganjil 2026/2027 · Akses publik tanpa login untuk verifikasi dosen pengampu.</p></div>
+<div class="hz-uas-meta-bar">
+<span>Nama: <b>Muhammad Abdurrahman Hafizhuddin</b></span>
+<span>NIM: <b>241730038</b></span>
+<span>Kelas: <b>Informatika 5B</b></span>
+<span>Dosen: <b>Lilis Aslihah Rakhman, S.Kom., M.M., Ph.D.</b></span>
+<span>Status: <b>Publik · 26 Desember 2026</b></span>
+</div>
+<div class="hz-uas-grid">
+<article class="hz-uas-card">
+<div class="hz-uas-head"><div><span class="hz-overline" style="margin-bottom:4px">SOAL 01</span><h3>Masalah Nyata &amp; Ide Hemat</h3></div><span class="hz-uas-weight">Bobot 35%</span></div>
+<p class="hz-uas-prompt">Ceritakan 1 masalah kecil yang pernah Anda alami/lihat, lalu tulis 1 nama ide dan 1 kalimat nilai utamanya.</p>
+<div class="hz-uas-body">
+<p><strong>Masalah kecil yang saya alami dan lihat di sekitar kampus:</strong> Sebagai mahasiswa Informatika, saya dan beberapa teman kos sering merasa uang bulanan habis sebelum akhir bulan tanpa tahu pasti ke mana larinya. Pengeluaran kecil seperti kopi, parkir, fotokopi tugas, atau makan malam hampir tidak pernah dicatat karena membuka spreadsheet atau aplikasi keuangan yang menunya ramai terasa merepotkan. Akibatnya, kami baru sadar pengeluaran kebablasan saat saldo tinggal sedikit di minggu ketiga.</p>
+<div class="hz-uas-highlight">
+<b>Nama Ide</b><span><strong>SakuKos</strong> — Web Pencatat Pengeluaran &amp; Batas Jajan Harian Anak Kos</span>
+<b>Nilai Utama</b><span>Membantu mahasiswa kos mencatat pengeluaran harian dalam hitungan detik langsung dari browser HP tanpa instal aplikasi, lalu langsung melihat sisa batas jajan per hari sampai akhir bulan.</span>
+</div>
+</div>
+</article>
+<article class="hz-uas-card">
+<div class="hz-uas-head"><div><span class="hz-overline" style="margin-bottom:4px">SOAL 02</span><h3>Realitas Biaya &amp; Risiko Gagal</h3></div><span class="hz-uas-weight">Bobot 35%</span></div>
+<p class="hz-uas-prompt">Sebutkan 2 komponen biaya masuk akal (versi hemat mahasiswa) dan 1 alasan paling mungkin ide ini gagal di bulan kedua.</p>
+<div class="hz-uas-body">
+<ul class="hz-uas-list">
+<li><strong>1. Domain &amp; Hosting Ringan (± Rp150.000 / tahun atau ~Rp12.500 / bulan)</strong>Memakai domain <code>.my.id</code> (~Rp25.000–Rp50.000/tahun) yang digabung dengan hosting dan database paket pelajar/starter untuk tahap uji coba awal 50–100 pengguna, jadi tidak perlu menyewa VPS mahal sejak hari pertama.</li>
+<li><strong>2. Promosi Kampus &amp; Cetak Stiker QR (± Rp100.000 sekali cetak)</strong>Mencetak stiker QR kecil untuk ditaruh di area kos, mading kampus, atau dibagikan lewat grup WhatsApp angkatan agar teman-teman bisa langsung membuka webnya tanpa biaya iklan berbayar.</li>
+</ul>
+<div class="hz-uas-risk">
+<strong>1 Alasan Paling Mungkin Gagal di Bulan Kedua</strong>
+Pengguna berhenti mencatat (<em>drop-off</em> kebiasaan) setelah minggu kedua. Mahasiswa biasanya rajin mencatat di 7–10 hari awal saat masih semangat, tetapi mulai lupa ketika tugas kuliah menumpuk atau malas mengetik setiap selesai jajan. Kalau proses catatnya tidak cukup cepat dan tidak ada kebiasaan pengingat sederhana, di bulan kedua pengguna aktifnya turun drastis dan aplikasinya ditinggalkan.
+</div>
+</div>
+</article>
+<article class="hz-uas-card">
+<div class="hz-uas-head"><div><span class="hz-overline" style="margin-bottom:4px">SOAL 03</span><h3>Bukti Percakapan &amp; Kritik Pengguna</h3></div><span class="hz-uas-weight">Bobot 30%</span></div>
+<p class="hz-uas-prompt">Ringkas 1 obrolan singkat (maksimal 3 poin) dengan calon pengguna/teman, termasuk 1 kritik yang paling berguna.</p>
+<div class="hz-uas-body">
+<p>Saya sempat mengobrol singkat dengan teman sekelas yang ngekos di dekat kampus mengenai kebiasaan mengatur uang bulanan dan menunjukkan konsep awal SakuKos:</p>
+<ul class="hz-uas-list">
+<li><strong>Poin 1 — Kebiasaan saat ini</strong>Ia biasanya hanya mengecek mutasi m-banking atau riwayat QRIS di akhir minggu; pengeluaran tunai kecil seperti warkop, parkir, dan fotokopi hampir selalu terlewat.</li>
+<li><strong>Poin 2 — Bagian yang dianggap berguna</strong>Fitur yang langsung menampilkan angka <em>"sisa jatah jajan per hari"</em> dinilai jauh lebih jelas daripada grafik keuangan yang terlalu banyak angka.</li>
+<li><strong>Poin 3 — Kritik paling berguna</strong><em>"Kalau tiap beli makan harus buka web, login lagi, terus isi 4–5 kolom, paling tiga hari aku sudah malas. Mending langsung ketik nominal lalu pencet satu tombol kategori kayak Makan atau Bensin—maksimal dua klik beres."</em></li>
+</ul>
+</div>
+</article>
+</div>
+<div class="hz-uas-rev">
+<span class="hz-overline" style="margin-bottom:6px">JEJAK REVISI &amp; ARTEFAK VERIFIKASI</span>
+<h3 style="font-family:Georgia,serif;font-weight:400;font-size:clamp(22px,2.4vw,30px);letter-spacing:-.04em;margin:0">Proses Perbaikan dari Draf Awal ke Versi Final</h3>
+<div class="hz-uas-rev-grid">
+<div class="hz-uas-rev-box">
+<b>Revisi 01 — Penyederhanaan Input Setelah Kritik Teman</b>
+<p>Pada draf awal, form pengeluaran SakuKos berisi 5 kolom (tanggal, judul, kategori, metode bayar, catatan). Setelah mendengar kritik teman bahwa form panjang membuat pengguna berhenti di hari ketiga, konsepnya dipangkas menjadi input 2 klik (nominal + tombol kategori cepat) dengan angka sisa jatah harian di halaman utama.</p>
+</div>
+<div class="hz-uas-rev-box">
+<b>Revisi 02 — Pemangkasan Biaya &amp; Penyatuan Portal Publik</b>
+<p>Estimasi awal sempat mencantumkan VPS bulanan, lalu direvisi ke skema hemat mahasiswa (~Rp250.000 modal awal). Dashboard Kewirausahaan juga digabungkan langsung dengan portofolio utama di Vercel, dilengkapi menu <strong>Jawaban UAS</strong>, tautan PDF UTS, dan tautan terbaru Dashboard Tim Potensia agar dapat diverifikasi publik tanpa izin tambahan.</p>
+</div>
+</div>
+<div class="hz-uas-artifacts">
+<a class="hz-acad-link" href="https://github.com/hafizhtzy/sakukos-laravel" rel="noopener noreferrer" target="_blank">Prototipe SakuKos (GitHub) ↗</a>
+<a class="hz-acad-link" href="UTS_Kewirausahaan_Hafizh_5B.pdf" rel="noopener noreferrer" target="_blank">Buka PDF UTS (7 Halaman) ↗</a>
+<a class="hz-acad-link" href="https://sites.google.com/view/wepotensia/potensia" rel="noopener noreferrer" target="_blank">Dashboard Tim Potensia ↗</a>
+</div>
+</div>
+</div>
+</section>
 <section class="hz-bottom" id="hz-contact">
 <div class="hz-wrap hz-section">
-<span class="hz-overline">04 — LET'S TALK</span>
+<span class="hz-overline">06 — LET'S TALK</span>
 <div class="hz-contact-top"><div><h2 class="hz-contact-heading">LET'S<br/><em>CONNECT.</em></h2><a class="hz-email" href="mailto:hafizhthericky123@gmail.com">hafizhthericky123@gmail.com <span aria-hidden="true">↗</span></a></div><p class="hz-contact-side">Terbuka untuk belajar bersama, berdiskusi tentang proyek, dan berbagi ide di bidang teknologi.</p></div>
 <div class="hz-socials">
 <a aria-label="GitHub Hafizh" class="hz-social" href="https://github.com/hafizhtzy" rel="noopener noreferrer" target="_blank"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M12 .6C5.7.6.6 5.7.6 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.2.8-.6v-2.1c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.2-1.3-5.2-5.7 0-1.3.4-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2.9-.3 1.9-.4 2.9-.4 1 0 2 .1 2.9.4 2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.2c0 .4.2.7.8.6A11.4 11.4 0 0 0 23.4 12C23.4 5.7 18.3.6 12 .6Z" fill="white"></path></svg>GitHub ↗</a>
@@ -564,5 +757,76 @@
       else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}
     }
   });
+})();
+</script>
+<script>
+(function(){
+'use strict';
+var root=document.getElementById('hz-root');if(!root)return;
+var ACADEMIC_CONFIG={
+ utsPdfUrl:'UTS_Kewirausahaan_Hafizh_5B.pdf',
+ groupDashboardUrl:'https://sites.google.com/view/wepotensia/potensia',
+ attendanceProofLinks:{},
+ courseTaskLinks:{}
+};
+var COURSES=[{"id":"robotika","name":"Robotika / Mekatronika","day":"Senin","start":"07:30","end":"10:00","lecturer":"Pak Doni","room":"Lab 7","category":"Yg Milih AI"},{"id":"kewirausahaan","name":"Kewirausahaan","day":"Senin","start":"10:50","end":"12:30","lecturer":"Bu Lilis","room":"—","category":"Wajib Semua"},{"id":"quran","name":"Ilmu Al-Qur'an dan Hadist","day":"Senin","start":"13:00","end":"14:40","lecturer":"Pak Muhajir","room":"Ruang 12","category":"Wajib Semua"},{"id":"paralel","name":"Komputasi Paralel dan Terdistribusi","day":"Senin","start":"14:40","end":"16:20","lecturer":"Pak Aan","room":"Ruang 2","category":"Wajib Semua"},{"id":"rekayasa-web","name":"Rekayasa Web","day":"Selasa","start":"07:30","end":"10:00","lecturer":"Pak Wawan","room":"Lab 7","category":"Yg Milih Web"},{"id":"nlp","name":"Natural Language Processing (NLP)","day":"Selasa","start":"10:00","end":"12:30","lecturer":"Pak Iman","room":"Lab 8","category":"Yg Milih AI"},{"id":"big-data","name":"Big Data","day":"Selasa","start":"13:00","end":"15:00","lecturer":"Bu Wiwik","room":"Ruang 11","category":"Wajib Semua"},{"id":"metopen","name":"Metodologi Penelitian","day":"Rabu","start":"07:30","end":"09:10","lecturer":"Pak Iman","room":"Ruang 9","category":"Wajib Semua"},{"id":"ibadah","name":"Praktik Ibadah","day":"Rabu","start":"10:00","end":"11:40","lecturer":"Pak Abdul Qodir","room":"Di PPG","category":"Yg Ngambil Aja"},{"id":"portofolio","name":"Portofolio dan Komunikasi Profesional","day":"Rabu","start":"13:00","end":"14:40","lecturer":"Pak Wawan","room":"Ruang 2","category":"Yg Ngambil Aja"},{"id":"ml","name":"Machine Learning (ML)","day":"Kamis","start":"07:30","end":"10:00","lecturer":"Pak Tabrani","room":"Ruang 2","category":"Wajib Semua"},{"id":"pws","name":"Pemrograman Web Service (PWS)","day":"Kamis","start":"10:00","end":"12:30","lecturer":"Pak Ibnu","room":"Lab 7","category":"Yg Milih Web"},{"id":"etika","name":"Etika dan Profesi","day":"Kamis","start":"13:00","end":"14:40","lecturer":"Bu Fatimah","room":"Ruang 11","category":"Wajib Semua"}];
+var selectedId='kewirausahaan',mode='schedule',dayFilter='all',search='';
+var q=function(s){return root.querySelector(s)};
+var all=function(s){return [].slice.call(root.querySelectorAll(s))};
+var grid=q('#hz-acad-grid'),detail=q('#hz-acad-detail');if(!grid||!detail)return;
+function validUrl(url){if(!url)return false;if(/\.pdf$/i.test(url))return true;try{var u=new URL(url);return u.protocol==='https:'||u.protocol==='http:';}catch(e){return false}}
+function escapeHTML(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function courseById(id){return COURSES.find(function(c){return c.id===id})||COURSES[1]}
+function contentStatus(c){
+ if(mode==='attendance')return validUrl(ACADEMIC_CONFIG.attendanceProofLinks[c.id])?'Bukti tersedia':'Bukti belum dilampirkan';
+ if(mode==='tasks')return c.id==='kewirausahaan'?'UTS & Jawaban UAS tersedia':validUrl(ACADEMIC_CONFIG.courseTaskLinks[c.id])?'Tautan tugas ada':'Tugas belum dilampirkan';
+ return c.room==='—'?'Ruang belum dicantumkan':c.room;
+}
+function setTab(next){mode=next;all('[data-acad-tab]').forEach(function(b){b.setAttribute('aria-selected',String(b.dataset.acadTab===mode))});
+ var h={schedule:'Jadwal lengkap sesuai tabel kelas. Klik kartu untuk detail.',attendance:'Bukti kehadiran ditampilkan hanya bila tautan asli sudah ditambahkan.',tasks:'Lihat arsip UTS, Jawaban UAS, dan tautan dashboard kelompok.'};q('#hz-acad-mode-hint').textContent=h[mode];render();}
+function render(){
+ var items=COURSES.filter(function(c){return (dayFilter==='all'||c.day===dayFilter)&&(!search||(c.name+' '+c.lecturer+' '+c.category+' '+c.day).toLowerCase().includes(search))});
+ if(items.length&&!items.some(function(c){return c.id===selectedId}))selectedId=items[0].id;detail.hidden=!items.length;
+ q('#hz-acad-countline').textContent=items.length+' DARI '+COURSES.length+' MATA KULIAH';
+ if(!items.length){grid.innerHTML='<div class="hz-course-nothing">Tidak ada mata kuliah yang cocok. Coba hapus kata pencarian atau ubah filter hari.</div>'}
+ else grid.innerHTML=items.map(function(c){var idx=COURSES.indexOf(c)+1;return '<article class="hz-course-card '+(c.id===selectedId?'hz-course-active':'')+'"><div class="hz-course-meta"><span>'+String(idx).padStart(2,'0')+' / '+escapeHTML(c.day)+'</span><span>'+escapeHTML(c.category)+'</span></div><h4>'+escapeHTML(c.name)+'</h4><p>'+escapeHTML(c.lecturer)+' &nbsp;•&nbsp; '+escapeHTML(c.start+' — '+c.end)+'</p><div class="hz-course-footer"><span>'+escapeHTML(contentStatus(c))+'</span><button class="hz-course-action" type="button" data-select-course="'+escapeHTML(c.id)+'">Detail ↗</button></div></article>'}).join('');
+ all('[data-select-course]').forEach(function(btn){btn.addEventListener('click',function(){selectedId=btn.dataset.selectCourse;render();detail.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'nearest'});})});renderDetail();
+}
+function actionLink(url,text){if(!validUrl(url))return '';return '<a class="hz-acad-link" href="'+escapeHTML(url)+'" target="_blank" rel="noopener noreferrer">'+text+' ↗</a>'}
+function renderDetail(){var c=courseById(selectedId),idx=COURSES.indexOf(c)+1;
+ q('#hz-detail-name').textContent=c.name;
+ q('#hz-detail-meta').textContent=c.day+' · '+c.start+'–'+c.end+' · '+c.lecturer+' · '+(c.room==='—'?'Ruang belum dicantumkan':c.room);
+ q('#hz-detail-category').textContent=c.category;
+ q('#hz-detail-counter').textContent=String(idx).padStart(2,'0')+' / '+COURSES.length;
+ var html='';
+ if(mode==='schedule'){
+  q('#hz-detail-heading').textContent='Rincian Perkuliahan';
+  html='<p>Hari: <strong>'+escapeHTML(c.day)+'</strong> &nbsp; • &nbsp; Jam: <strong>'+escapeHTML(c.start+'–'+c.end)+'</strong><br>Dosen: <strong>'+escapeHTML(c.lecturer)+'</strong><br>Ruang: <strong>'+escapeHTML(c.room==='—'?'Belum dicantumkan':c.room)+'</strong><br>Jenis: <strong>'+escapeHTML(c.category)+'</strong></p>'+
+  '<p class="hz-acad-note">Informasi ini mengikuti tabel jadwal kelas Informatika 5B.</p>';
+ } else if(mode==='attendance'){
+  q('#hz-detail-heading').textContent='Submenu / Kehadiran';
+  var proof=ACADEMIC_CONFIG.attendanceProofLinks[c.id],has=validUrl(proof);
+  html='<p>Dokumentasi kehadiran untuk <strong>'+escapeHTML(c.name)+'</strong>.</p><div class="hz-acad-proof"><span class="hz-proof-state '+(has?'ok':'')+'">'+(has?'Bukti tersedia':'Belum ada bukti')+'</span>'+(has?actionLink(proof,'Lihat bukti kehadiran'):'')+'</div>';
+  if(!has)html+='<div class="hz-acad-empty">Belum ada foto/dokumen kehadiran yang dilampirkan untuk mata kuliah ini.</div>';
+ } else {
+  q('#hz-detail-heading').textContent='Submenu / Tugas';
+  if(c.id==='kewirausahaan'){
+   html='<p><strong>UTS &amp; UAS Kewirausahaan — Muhammad Abdurrahman Hafizhuddin</strong><br>NIM 241730038 · Kelas 5B · Dosen: Lilis Aslihah Rakhman, S.Kom., M.M., Ph.D.</p><p>UTS terdiri dari 7 halaman yang membahas mindset technopreneur, 9 blok Business Model Canvas, Design Thinking &amp; SCAMPER, strategi PESO, pembagian peran tim, serta studi kasus MedikaTech. Jawaban UAS lengkap tersedia pada menu <strong>Jawaban UAS</strong>.</p>'+
+   '<div class="hz-uts-highlights"><div class="hz-uts-stat"><b>5</b><span>bulan runway tanpa pendapatan</span></div><div class="hz-uts-stat"><b>10</b><span>klinik berbayar untuk BEP operasional</span></div><div class="hz-uts-stat"><b>15</b><span>klinik potensial (bukan kontrak)</span></div></div>'+
+   '<p class="hz-acad-note">Angka di atas adalah <strong>simulasi studi kasus UTS</strong> (CAPEX Rp5 juta, sisa kas Rp15 juta, OPEX Rp3 juta/bulan, harga Rp300 ribu/klinik/bulan).</p>';
+   html+='<a class="hz-acad-link" href="#hz-jawaban-uas">Lihat Jawaban UAS ↓</a>';
+   if(validUrl(ACADEMIC_CONFIG.utsPdfUrl))html+=actionLink(ACADEMIC_CONFIG.utsPdfUrl,'Buka PDF UTS');
+  }else{
+   var task=ACADEMIC_CONFIG.courseTaskLinks[c.id];
+   html='<p>Arsip tugas untuk <strong>'+escapeHTML(c.name)+'</strong>.</p>'+(validUrl(task)?actionLink(task,'Lihat tugas'):'<div class="hz-acad-empty">Belum ada tugas yang dilampirkan untuk mata kuliah ini.</div>');
+  }
+  if(c.id==='kewirausahaan')html+='<div style="border-top:1px solid #c5c7bf;margin-top:20px;padding-top:14px"><strong style="font-size:12px">Dashboard Kelompok</strong><p style="font-size:12px">Akses tugas dan kolaborasi kelompok Tim Potensia melalui tautan resmi berikut.</p>'+actionLink(ACADEMIC_CONFIG.groupDashboardUrl,'Buka dashboard kelompok')+'</div>';
+ }
+ q('#hz-detail-body').innerHTML=html;
+}
+all('[data-acad-tab]').forEach(function(b){b.addEventListener('click',function(){setTab(b.dataset.acadTab)})});
+all('[data-acad-day]').forEach(function(b){b.addEventListener('click',function(){dayFilter=b.dataset.acadDay;all('[data-acad-day]').forEach(function(el){el.setAttribute('aria-pressed',String(el===b))});render()})});
+q('#hz-acad-search').addEventListener('input',function(e){search=e.target.value.trim().toLowerCase();render()});
+setTab('schedule');
 })();
 </script><script>(function(){var i=document.querySelector("#hz-root .hz-hero-image img");if(!i)return;Promise.all(["/p0.bin","/p1.bin","/p2.bin","/p3.bin"].map(function(u){return fetch(u).then(function(r){if(!r.ok)throw r;return r.arrayBuffer()})})).then(function(b){i.src=URL.createObjectURL(new Blob(b,{type:"image/webp"}))}).catch(function(){i.src="portrait.webp"})})();</script></body></html>
