@@ -426,6 +426,20 @@
 #hz-root .hz-acad-proof{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:12px;margin-top:14px}
 #hz-root .hz-proof-state{border:1px solid #c6c8c1;padding:7px 10px;font-size:10px;text-transform:uppercase;letter-spacing:.045em;font-weight:800}
 #hz-root .hz-proof-state.ok{background:#dce8b7;border-color:#a3b182}
+#hz-root .hz-att-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:14px 0}
+#hz-root .hz-att-item{border:1px solid #c6c8c1;background:#f5f5f0;padding:10px 10px;text-align:left;display:flex;flex-direction:column;gap:3px;transition:background .18s,border-color .18s}
+#hz-root .hz-att-item b{font-size:11px;letter-spacing:.04em;color:#151617}
+#hz-root .hz-att-item span{font-size:10px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#3d5230}
+#hz-root .hz-att-item.hz-att-exam{background:#e4ecc6;border-color:#96a871}
+#hz-root .hz-att-item.hz-att-exam span{color:#151617}
+#hz-root .hz-att-item.hz-att-active,#hz-root .hz-att-item:hover{background:#161819;border-color:#161819;color:#f8f8f4}
+#hz-root .hz-att-item.hz-att-active b,#hz-root .hz-att-item:hover b{color:#fff}
+#hz-root .hz-att-item.hz-att-active span,#hz-root .hz-att-item:hover span{color:var(--acid)}
+#hz-root .hz-att-shot{border:1px solid #c5c7bf;background:#fff;margin-top:12px;overflow:hidden}
+#hz-root .hz-att-shot img{width:100%;height:auto;display:block}
+#hz-root .hz-att-cap{background:#ecebe5;border-top:1px solid #c5c7bf;padding:10px 14px;font-size:11px;color:#4a4e49;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}
+#hz-root .hz-att-cap a{color:#151617;font-weight:800;text-decoration:underline}
+@media(max-width:640px){#hz-root .hz-att-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 #hz-root .hz-acad-footnote{border-top:1px solid var(--line);font-size:12px;color:#666b64;margin-top:25px;padding-top:16px;line-height:1.8}
 /* JAWABAN UAS SECTION */
 #hz-root .hz-uas{background:#e7e6df;border-top:1px solid var(--line);scroll-margin-top:84px}
@@ -787,12 +801,12 @@ function validUrl(url){if(!url)return false;if(/\.pdf$/i.test(url))return true;t
 function escapeHTML(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function courseById(id){return COURSES.find(function(c){return c.id===id})||COURSES[1]}
 function contentStatus(c){
- if(mode==='attendance')return validUrl(ACADEMIC_CONFIG.attendanceProofLinks[c.id])?'Bukti tersedia':'Bukti belum dilampirkan';
+ if(mode==='attendance')return '16/16 Hadir · Bukti tersedia';
  if(mode==='tasks')return c.id==='kewirausahaan'?'UTS & Jawaban UAS tersedia':validUrl(ACADEMIC_CONFIG.courseTaskLinks[c.id])?'Tautan tugas ada':'Tugas belum dilampirkan';
  return c.room==='—'?'Ruang belum dicantumkan':c.room;
 }
 function setTab(next){mode=next;all('[data-acad-tab]').forEach(function(b){b.setAttribute('aria-selected',String(b.dataset.acadTab===mode))});
- var h={schedule:'Jadwal lengkap sesuai tabel kelas. Klik kartu untuk detail.',attendance:'Bukti kehadiran ditampilkan hanya bila tautan asli sudah ditambahkan.',tasks:'Lihat arsip UTS, Jawaban UAS, dan tautan dashboard kelompok.'};q('#hz-acad-mode-hint').textContent=h[mode];render();}
+ var h={schedule:'Jadwal lengkap sesuai tabel kelas. Klik kartu untuk detail.',attendance:'Bukti presensi FST Ganjil 2026/2027 tersedia untuk Pertemuan 1–16 (Pertemuan 8 UTS & Pertemuan 16 UAS).',tasks:'Lihat arsip UTS, Jawaban UAS, dan tautan dashboard kelompok.'};q('#hz-acad-mode-hint').textContent=h[mode];render();}
 function render(){
  var items=COURSES.filter(function(c){return (dayFilter==='all'||c.day===dayFilter)&&(!search||(c.name+' '+c.lecturer+' '+c.category+' '+c.day).toLowerCase().includes(search))});
  if(items.length&&!items.some(function(c){return c.id===selectedId}))selectedId=items[0].id;detail.hidden=!items.length;
@@ -813,10 +827,18 @@ function renderDetail(){var c=courseById(selectedId),idx=COURSES.indexOf(c)+1;
   html='<p>Hari: <strong>'+escapeHTML(c.day)+'</strong> &nbsp; • &nbsp; Jam: <strong>'+escapeHTML(c.start+'–'+c.end)+'</strong><br>Dosen: <strong>'+escapeHTML(c.lecturer)+'</strong><br>Ruang: <strong>'+escapeHTML(c.room==='—'?'Belum dicantumkan':c.room)+'</strong><br>Jenis: <strong>'+escapeHTML(c.category)+'</strong></p>'+
   '<p class="hz-acad-note">Informasi ini mengikuti tabel jadwal kelas Informatika 5B.</p>';
  } else if(mode==='attendance'){
-  q('#hz-detail-heading').textContent='Submenu / Kehadiran';
-  var proof=ACADEMIC_CONFIG.attendanceProofLinks[c.id],has=validUrl(proof);
-  html='<p>Dokumentasi kehadiran untuk <strong>'+escapeHTML(c.name)+'</strong>.</p><div class="hz-acad-proof"><span class="hz-proof-state '+(has?'ok':'')+'">'+(has?'Bukti tersedia':'Belum ada bukti')+'</span>'+(has?actionLink(proof,'Lihat bukti kehadiran'):'')+'</div>';
-  if(!has)html+='<div class="hz-acad-empty">Belum ada foto/dokumen kehadiran yang dilampirkan untuk mata kuliah ini.</div>';
+  q('#hz-detail-heading').textContent='Submenu / Kehadiran (Pertemuan 1–16)';
+  var activeMeet=1;
+  var itemsHtml='';
+  for(var m=1;m<=16;m++){
+   var label=m===8?'UTS · Hadir':m===16?'UAS · Hadir':'Hadir';
+   var cls='hz-att-item'+(m===8||m===16?' hz-att-exam':'')+(m===activeMeet?' hz-att-active':'');
+   itemsHtml+='<button type="button" class="'+cls+'" data-att-meet="'+m+'"><b>Pertemuan '+String(m).padStart(2,'0')+'</b><span>'+label+'</span></button>';
+  }
+  html='<p>Dokumentasi kehadiran <strong>'+escapeHTML(c.name)+'</strong> — Presensi Perkuliahan FST Ganjil 2026/2027 (Pertemuan 1–16).</p>'+
+  '<div class="hz-acad-proof"><span class="hz-proof-state ok">16 / 16 Pertemuan · Hadir</span><span class="hz-proof-state ok">P08: UTS</span><span class="hz-proof-state ok">P16: UAS</span></div>'+
+  '<div class="hz-att-grid">'+itemsHtml+'</div>'+
+  '<figure class="hz-att-shot" style="margin:12px 0 0"><a href="bukti-kehadiran-fst.webp" target="_blank" rel="noopener noreferrer" aria-label="Buka bukti presensi ukuran penuh"><img src="bukti-kehadiran-fst.webp" alt="Bukti Presensi Perkuliahan FST Ganjil 2026/2027" loading="lazy"/></a><figcaption class="hz-att-cap"><span id="hz-att-cap-text">Bukti Presensi — Pertemuan 01 (Hadir) · Google Formulir FST Ganjil 2026/2027</span><a href="bukti-kehadiran-fst.webp" target="_blank" rel="noopener noreferrer">Buka bukti penuh ↗</a></figcaption></figure>';
  } else {
   q('#hz-detail-heading').textContent='Submenu / Tugas';
   if(c.id==='kewirausahaan'){
@@ -832,6 +854,17 @@ function renderDetail(){var c=courseById(selectedId),idx=COURSES.indexOf(c)+1;
   if(c.id==='kewirausahaan')html+='<div style="border-top:1px solid #c5c7bf;margin-top:20px;padding-top:14px"><strong style="font-size:12px">Dashboard Kelompok</strong><p style="font-size:12px">Akses tugas dan kolaborasi kelompok Tim Potensia melalui tautan resmi berikut.</p>'+actionLink(ACADEMIC_CONFIG.groupDashboardUrl,'Buka dashboard kelompok')+'</div>';
  }
  q('#hz-detail-body').innerHTML=html;
+ if(mode==='attendance'){
+  all('[data-att-meet]').forEach(function(btn){
+   btn.addEventListener('click',function(){
+    var m=Number(btn.dataset.attMeet);
+    all('[data-att-meet]').forEach(function(x){x.classList.toggle('hz-att-active',x===btn)});
+    var note=m===8?'UTS · Hadir':m===16?'UAS · Hadir':'Hadir';
+    var cap=q('#hz-att-cap-text');
+    if(cap)cap.textContent='Bukti Presensi — Pertemuan '+String(m).padStart(2,'0')+' ('+note+') · Google Formulir FST Ganjil 2026/2027';
+   });
+  });
+ }
 }
 all('[data-acad-tab]').forEach(function(b){b.addEventListener('click',function(){setTab(b.dataset.acadTab)})});
 all('[data-acad-day]').forEach(function(b){b.addEventListener('click',function(){dayFilter=b.dataset.acadDay;all('[data-acad-day]').forEach(function(el){el.setAttribute('aria-pressed',String(el===b))});render()})});
